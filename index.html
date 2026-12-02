@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КактусХаб — календарь и события</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">
+      <span class="cactus">🌵</span>
+      <span>КактусХаб</span>
+    </div>
+    <div class="header-actions">
+      <span id="userInfo" class="user-info">Гость</span>
+      <button id="loginBtn" class="btn btn-outline">Войти</button>
+      <button id="logoutBtn" class="btn btn-outline hidden">Выйти</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <button id="prevBtn" class="btn btn-icon" title="Назад">‹</button>
+        <button id="todayBtn" class="btn">Сегодня</button>
+        <button id="nextBtn" class="btn btn-icon" title="Вперёд">›</button>
+        <h2 id="currentPeriod" class="current-period"></h2>
+      </div>
+      <div class="toolbar-right">
+        <div class="view-switch">
+          <button class="btn view-btn" data-view="day">День</button>
+          <button class="btn view-btn" data-view="week">Неделя</button>
+          <button class="btn view-btn active" data-view="month">Месяц</button>
+        </div>
+        <input type="search" id="searchInput" class="input search-input" placeholder="Поиск по названию..." />
+        <select id="typeFilter" class="input">
+          <option value="all">Все типы</option>
+          <option value="Работа">Работа</option>
+          <option value="Личное">Личное</option>
+          <option value="Учёба">Учёба</option>
+        </select>
+        <button id="addEventBtn" class="btn btn-primary">+ Событие</button>
+      </div>
+    </section>
+
+    <section id="calendar" class="calendar month-view" aria-label="Календарь"></section>
+
+    <section class="events-panel">
+      <h3>События периода</h3>
+      <div id="eventsList" class="events-list"></div>
+    </section>
+  </main>
+
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Вход в КактусХаб</h2>
+      <form id="loginForm">
+        <label>Email
+          <input type="email" id="loginEmail" class="input" required placeholder="user@example.com" />
+        </label>
+        <label>Пароль
+          <input type="password" id="loginPassword" class="input" required minlength="8" placeholder="Не менее 8 символов" />
+        </label>
+        <p id="loginError" class="error-text"></p>
+        <div class="modal-actions">
+          <button type="button" id="cancelLogin" class="btn btn-outline">Отмена</button>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="eventModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="eventModalTitle">Новое событие</h2>
+      <form id="eventForm">
+        <input type="hidden" id="eventId" />
+        <label>Название *
+          <input type="text" id="eventTitle" class="input" required maxlength="100" />
+        </label>
+        <label>Дата *
+          <input type="date" id="eventDate" class="input" required />
+        </label>
+        <div class="row">
+          <label>Начало *
+            <input type="time" id="eventStart" class="input" required />
+          </label>
+          <label>Окончание *
+            <input type="time" id="eventEnd" class="input" required />
+          </label>
+        </div>
+        <label>Тип
+          <select id="eventType" class="input">
+            <option value="Работа">Работа</option>
+            <option value="Личное">Личное</option>
+            <option value="Учёба">Учёба</option>
+          </select>
+        </label>
+        <label>Место
+          <input type="text" id="eventPlace" class="input" placeholder="Например, переговорная" />
+        </label>
+        <label>Описание
+          <textarea id="eventDescription" class="input" rows="3"></textarea>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="eventReminder" /> Напомнить за 15 минут
+        </label>
+        <p id="eventError" class="error-text"></p>
+        <div class="modal-actions">
+          <button type="button" id="cancelEvent" class="btn btn-outline">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Удалить событие?</h2>
+      <p id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDelete" class="btn btn-outline">Отмена</button>
+        <button type="button" id="confirmDelete" class="btn btn-danger">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+</body>
+</html>
