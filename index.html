@@ -23,16 +23,16 @@
   <main class="app-main">
     <section class="toolbar">
       <div class="toolbar-left">
-        <button id="prevBtn" class="btn btn-icon" title="Назад">‹</button>
-        <button id="todayBtn" class="btn">Сегодня</button>
-        <button id="nextBtn" class="btn btn-icon" title="Вперёд">›</button>
+        <button type="button" id="prevBtn" class="btn btn-icon" title="Назад">‹</button>
+        <button type="button" id="todayBtn" class="btn">Сегодня</button>
+        <button type="button" id="nextBtn" class="btn btn-icon" title="Вперёд">›</button>
         <h2 id="currentPeriod" class="current-period"></h2>
       </div>
       <div class="toolbar-right">
         <div class="view-switch">
-          <button class="btn view-btn" data-view="day">День</button>
-          <button class="btn view-btn" data-view="week">Неделя</button>
-          <button class="btn view-btn active" data-view="month">Месяц</button>
+          <button type="button" class="btn view-btn" data-view="day">День</button>
+          <button type="button" class="btn view-btn" data-view="week">Неделя</button>
+          <button type="button" class="btn view-btn active" data-view="month">Месяц</button>
         </div>
         <input type="search" id="searchInput" class="input search-input" placeholder="Поиск по названию..." />
         <select id="typeFilter" class="input">
@@ -41,7 +41,7 @@
           <option value="Личное">Личное</option>
           <option value="Учёба">Учёба</option>
         </select>
-        <button id="addEventBtn" class="btn btn-primary">+ Событие</button>
+        <button type="button" id="addEventBtn" class="btn btn-primary">+ Событие</button>
       </div>
     </section>
 
