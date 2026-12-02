@@ -529,7 +529,7 @@ function bindEvents() {
       }
     });
   });
-}
+
 
 // ---------- Инициализация ----------
 function init() {
