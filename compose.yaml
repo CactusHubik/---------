@@ -1,5 +1,53 @@
 services:
   web:
     build: .
+    image: cactushub-web:latest
     ports:
       - "1991:80"
+    environment:
+      - TZ=Europe/Moscow
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks: [appnet]
+
+  api:
+    build: ./api
+    image: cactushub-api:latest
+    expose:
+      - "3000"
+    volumes:
+      - api_data:/data
+    env_file:
+      - .env.example
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/events"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks: [appnet]
+
+  smoke:
+    build: ./smoke
+    image: cactushub-smoke:latest
+    profiles: ["test"]
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    networks: [appnet]
+
+volumes:
+  api_data:
+
+networks:
+  appnet:
+    driver: bridge

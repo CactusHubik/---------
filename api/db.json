@@ -1,0 +1,13 @@
+{
+  "categories": [
+    { "id": 1, "name": "Рабочие встречи" },
+    { "id": 2, "name": "Личное время" },
+    { "id": 3, "name": "Учёба" }
+  ],
+  "events": [
+    { "id": "e1", "owner": "user@example.com", "title": "Планёрка", "date": "2025-01-15", "start": "10:00", "end": "11:00", "type": "Работа", "categoryId": 1, "place": "Переговорная", "description": "", "reminder": false },
+    { "id": "e2", "owner": "user@example.com", "title": "Тренировка", "date": "2025-01-16", "start": "19:00", "end": "20:30", "type": "Личное", "categoryId": 2, "place": "Зал", "description": "", "reminder": true },
+    { "id": "e3", "owner": "user@example.com", "title": "Лекция", "date": "2025-01-17", "start": "09:00", "end": "10:30", "type": "Учёба", "categoryId": 3, "place": "Ауд. 204", "description": "", "reminder": false },
+    { "id": "e4", "owner": "user@example.com", "title": "Ретро", "date": "2025-01-20", "start": "15:00", "end": "16:00", "type": "Работа", "categoryId": 1, "place": "", "description": "", "reminder": false }
+  ]
+}
